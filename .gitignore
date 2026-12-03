@@ -1,0 +1,4 @@
+.android-tools/
+build/
+local.properties
+*.jks

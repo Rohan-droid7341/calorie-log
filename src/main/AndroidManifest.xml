@@ -1,0 +1,39 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.calorielog"
+    android:versionCode="2" android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:label="Calorie Log" android:icon="@drawable/ic_calorie" android:theme="@style/AppTheme" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".EntryActivity" android:exported="false" android:theme="@style/EntryTheme" android:excludeFromRecents="true" android:taskAffinity="" />
+        <activity android:name=".FavoriteSetup" android:exported="true" android:theme="@style/EntryTheme">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <receiver android:name=".WidgetAction" android:exported="false" />
+        <receiver android:name=".DayRefresh" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".Widgets$Dashboard" android:exported="false" android:label="Calorie Dashboard">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dashboard" />
+        </receiver>
+        <receiver android:name=".Widgets$QuickLog" android:exported="false" android:label="Quick Log">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/quick_log" />
+        </receiver>
+        <receiver android:name=".Widgets$DailyTotal" android:exported="false" android:label="Daily Total">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/daily_total" />
+        </receiver>
+        <receiver android:name=".Widgets$FavoriteMeal" android:exported="false" android:label="Favorite Meal">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/favorite_meal" />
+        </receiver>
+    </application>
+</manifest>
